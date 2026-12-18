@@ -1,20 +1,11 @@
 # Edward Hong · Mechanical Engineering Portfolio
 
-Mechanical engineering undergraduate at Carnegie Mellon University. My work spans CAD, structural simulation, prototyping, and robotic test hardware.
+Carnegie Mellon mechanical engineering undergraduate. Selected work in hardware design, prototyping, and engineering analysis.
 
-| Project | What I worked on |
+| Project | Overview |
 | --- | --- |
-| Space suit mounting bracket | Team C5’s lightweight acrylic bracket, with structural simulation in Ansys Discovery |
-| [Modular robotic testbed](nrl-testbed/) | Mechanical design, fabrication, assembly, and interface documentation at the Naval Research Laboratory |
-| Hand-cranked flashlight | SolidWorks gearbox design, gear tooth sizing, and laser cutting |
-| Medication dispenser | Team CAD and fabrication for a motor-driven dispensing mechanism |
-
-## Preview and publish
-
-Open `index.html` in a browser. The overview embeds its CAD renders and works offline. Open `nrl-testbed/index.html` to preview the standalone internship case study.
-
-1. Upload the extracted contents to the root of your GitHub repository. Keep the `nrl-testbed` folder intact.
-2. Open **Settings → Pages** and choose **Deploy from a branch**. Select `main` and `/(root)`.
-3. Save and open the URL shown once the site is deployed.
-
-[GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+| [Space suit mounting bracket](bracket/index.html) | An acrylic bracket for a 40 lbf design load, analyzed in Ansys Discovery. |
+| [Modular robotic testbed](nrl-testbed/index.html) | I led mechanical design and buildout of a reusable robotics research platform. |
+| [Hand-cranked flashlight](flashlight/index.html) | A four-gear train I designed in SolidWorks and fabricated by laser cutting. |
+| [Motor-driven medication dispenser](dispenser/index.html) | A team-built timed dispenser with a geared release and laser-cut housing. |
+| [Measuring the H-alpha shift](h-alpha/index.html) | Two ways to locate an absorption dip gave velocities up to 29.4 km/s apart. |
