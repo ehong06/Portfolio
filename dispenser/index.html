@@ -48,6 +48,12 @@ figcaption { padding: .55rem .85rem; font-size: .82rem; border-top: 1px solid #3
 .case .back { display: inline-block; margin-bottom: 1.25rem; }
 .case .lede { margin-bottom: 1.55rem; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-block: 1.3rem; }
+.result-table { overflow-x: auto; margin-bottom: 1rem; }
+.result-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .94rem; }
+.result-table th, .result-table td { border-bottom: 1px solid var(--line); padding: .55rem .6rem; text-align: left; }
+.result-table thead { background: var(--pale); }
+.result-table td { white-space: nowrap; }
+.downloads { display: flex; flex-wrap: wrap; gap: .65rem; }
 .pair h2:first-child { margin-top: 0; }
 .narrow { width: min(100%, 19rem); margin-inline: auto; }
 .plot { color: var(--ink); background: #edf1e9; border: 1px solid var(--line); }
