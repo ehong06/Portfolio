@@ -65,6 +65,19 @@ main:has(.preview-case:target) .home { display: none; }
   .wrap { width: calc(100% - 34px); }
   .hero, .grid, .pair { grid-template-columns: 1fr; }
 }
+.chart-trigger { display:block; width:100%; padding:0; border:0; background:white; cursor:zoom-in; }
+.chart-trigger:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
+.chart-viewer { width:min(96vw, 1300px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:.6rem; background:var(--paper); color:var(--ink); }
+.chart-viewer[open] { display:flex; flex-direction:column; }
+.chart-viewer::backdrop { background:rgb(12 25 23 / .78); }
+.chart-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; padding:.65rem .85rem; border-bottom:1px solid var(--line); }
+.chart-toolbar strong { margin-right:auto; }
+.chart-toolbar form { margin:0; }
+.chart-toolbar button { cursor:pointer; padding:.36rem .65rem; font:inherit; border:1px solid var(--line); border-radius:.3rem; background:white; color:var(--ink); }
+.chart-toolbar button:focus-visible, .chart-viewport:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.chart-viewport { overflow:auto; min-height:0; background:white; }
+.chart-viewport img { display:block; width:100%; height:auto; }
+.chart-viewer.actual-size img { width:2048px; max-width:none; }
 </style>
 </head><body id="top"><header><div class="wrap">
 <a class="brand" href="../index.html">Edward Hong</a>
@@ -75,13 +88,52 @@ main:has(.preview-case:target) .home { display: none; }
 <p class="label">Naval Research Laboratory · NREIP · Summer 2026</p>
 <h1 id="nrl-testbed-title">Modular robotic testbed</h1>
 <p class="lede">Mechanical design and fabrication for autonomous in-space assembly research.</p>
-<h2>Design goal</h2>
-        <p>The team needed a reusable hardware platform to test robotic assembly tasks in the lab. The platform accommodates robotic arms and other payloads.</p>
+<figure>
+  <button class="chart-trigger" type="button" id="open-quad-chart" aria-haspopup="dialog" aria-controls="quad-chart-viewer" aria-label="Enlarge NREIP quad chart">
+    <img src="Edward_Hong_FY26_QuadChartNREIP.webp" width="2048" height="1152"
+         alt="Public-release NREIP quad chart summarizing the design, fabrication, and assembly of the robotic testbed.">
+  </button>
+  <figcaption>Summer 2026 · Distribution Statement A · Click the chart to enlarge</figcaption>
+</figure>
+<dialog class="chart-viewer" id="quad-chart-viewer" aria-labelledby="quad-chart-title">
+  <div class="chart-toolbar">
+    <strong id="quad-chart-title">NREIP quad chart</strong>
+    <button id="toggle-quad-chart-size" type="button">Actual size</button>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+  <div class="chart-viewport" tabindex="0" role="region" aria-label="Scrollable quad chart">
+    <img id="quad-chart-image" width="2048" height="1152" alt="Full NREIP quad chart">
+  </div>
+</dialog>
+        <p><a href="Edward_Hong_FY26_QuadChartNREIP.webp" download="Edward_Hong_FY26_QuadChartNREIP.webp">Download the full-size quad chart</a></p>
+        <h2>Design goal</h2>
+        <p>The research team needed a rigid, repeatable lab platform for experiments in autonomous in-space assembly. The setup paired two Kinova Gen3 arms with custom grippers and OptiTrack motion capture.</p>
         <h2>My contribution</h2>
-        <p>I led mechanical design, procurement, manufacturing, and assembly. I produced mechanical and interface diagrams to show how components fit and help coordinate integration across teams.</p>
+        <p>I led the testbed’s mechanical design, presented it at design review, and carried it through procurement, fabrication, and assembly. I created mechanical and interface diagrams to show how the parts fit and coordinate integration across teams.</p>
         <h2>Outcome</h2>
-        <p>Multiple NRL research teams adopted the reusable platform.</p>
+        <p>The team fabricated and assembled the first version, giving researchers a physical platform for testing assembly tasks. Multiple NRL teams adopted the reusable platform.</p>
 </section></main>
 <footer><div class="wrap"><p>Edward Hong · Mechanical Engineering, Carnegie Mellon University</p>
-<a href="https://www.linkedin.com/in/edward-c-hong/">Connect on LinkedIn</a></div></footer>
+<a href="https://www.linkedin.com/in/edward-c-hong/">Connect on LinkedIn</a></div></footer><script>(() => {
+  const trigger = document.getElementById("open-quad-chart");
+  const viewer = document.getElementById("quad-chart-viewer");
+  const image = document.getElementById("quad-chart-image");
+  const size = document.getElementById("toggle-quad-chart-size");
+  const viewport = viewer.querySelector(".chart-viewport");
+
+  trigger.addEventListener("click", () => {
+    image.src = trigger.querySelector("img").src;
+    viewer.classList.remove("actual-size");
+    size.textContent = "Actual size";
+    viewer.showModal();
+    viewport.scrollTo(0, 0);
+  });
+
+  size.addEventListener("click", () => {
+    const fullSize = viewer.classList.toggle("actual-size");
+    size.textContent = fullSize ? "Fit to window" : "Actual size";
+    viewport.focus();
+  });
+})();
+</script>
 </body></html>

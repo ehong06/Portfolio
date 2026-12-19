@@ -15,3 +15,5 @@ I led mechanical design, procurement, manufacturing, and assembly. I produced me
 Multiple NRL research teams adopted the reusable platform.
 
 [Portfolio case study](index.html)
+
+[Public-release NREIP quad chart](Edward_Hong_FY26_QuadChartNREIP.webp)
